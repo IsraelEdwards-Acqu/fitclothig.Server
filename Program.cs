@@ -78,7 +78,9 @@ builder.Services.AddCors(options =>
                 .WithOrigins(
                     "https://fitclothing.vercel.app",
                     "http://localhost:44386",
-                    "https://localhost:44386")
+                    "https://localhost:44386",
+                    "http://localhost:5237",
+                    "https://localhost:7115")
                 .AllowAnyHeader()
                 .AllowAnyMethod();
         });

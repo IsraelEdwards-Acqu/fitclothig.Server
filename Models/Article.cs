@@ -14,6 +14,8 @@ public class Article
 
     public string Summary { get; set; } = "";
 
+    public string Content { get; set; } = "";
+
     public string ImageUrl { get; set; } = "";
 
     public string Slug { get; set; } = "";
@@ -21,4 +23,8 @@ public class Article
     public DateTime PublishedDate { get; set; }
 
     public bool IsPublished { get; set; }
+
+    public string Category { get; set; } = "";
+
+    public string Author { get; set; } = "FITClothing";
 }

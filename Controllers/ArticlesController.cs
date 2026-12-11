@@ -1,6 +1,9 @@
-﻿using FITClothing.API.Data;
+using FITClothing.API.Data;
+using FITClothing.Shared.Models;
+using FITClothing.Shared.Models;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
+using System.Net.Http.Json;
 
 namespace FITClothing.API.Controllers;
 
@@ -27,5 +30,21 @@ public class ArticlesController : ControllerBase
                 .ToListAsync();
 
         return Ok(articles);
+    }
+    [HttpGet("{slug}")]
+    public async Task<ActionResult<Article>>
+    GetBySlug(string slug)
+    {
+        var article =
+            await _context.Articles
+                .FirstOrDefaultAsync(
+                    x => x.Slug == slug);
+
+        if (article is null)
+        {
+            return NotFound();
+        }
+
+        return article;
     }
 }
